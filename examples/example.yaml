@@ -1,0 +1,108 @@
+# StatusPage Generator – Example Configuration
+# Run: statuspage build -c examples/example.yaml -o dist/index.html
+
+title: "Acme Corp Status"
+description: "Real-time status for all Acme services"
+logo: ""
+url: "https://status.acme.com"
+
+# Theme customization (all optional, shown with defaults)
+theme:
+  primary: "#10b981"
+  background: "#0f172a"
+  surface: "#1e293b"
+  text: "#f1f5f9"
+  textSecondary: "#94a3b8"
+  border: "#334155"
+  radius: "8px"
+
+# Services to monitor
+services:
+  - name: "API"
+    description: "REST & GraphQL endpoints"
+    status: operational
+    uptime: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+    uptime_pct: 99.99
+
+  - name: "Web Application"
+    description: "Main dashboard and UI"
+    status: operational
+    uptime: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+    uptime_pct: 100
+
+  - name: "Database Cluster"
+    description: "Primary PostgreSQL cluster"
+    status: degraded
+    uptime: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.5,1,1,1,1,1,1,1,0.5,1,1]
+    uptime_pct: 99.93
+
+  - name: "CDN"
+    description: "Static asset delivery"
+    status: operational
+    uptime: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+    uptime_pct: 100
+
+  - name: "Email Service"
+    description: "Transactional and notification emails"
+    status: operational
+    uptime: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1]
+    uptime_pct: 99.97
+
+  - name: "Background Jobs"
+    description: "Async task processing (Sidekiq)"
+    status: operational
+    uptime: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+    uptime_pct: 100
+
+# Active and past incidents
+incidents:
+  - title: "Elevated database latency"
+    date: "2026-02-03"
+    severity: minor
+    resolved: false
+    description: "We're investigating increased query latency on the primary database cluster."
+    updates:
+      - status: Investigating
+        time: "2026-02-03 14:30 UTC"
+        message: "We've identified elevated latency on read replicas. Investigating root cause."
+      - status: Identified
+        time: "2026-02-03 15:00 UTC"
+        message: "Root cause identified as increased load from a batch job. Scaling replicas."
+
+  - title: "Email delivery delays"
+    date: "2026-01-28"
+    severity: minor
+    resolved: true
+    description: "Some transactional emails were delayed by up to 15 minutes."
+    updates:
+      - status: Investigating
+        time: "2026-01-28 09:00 UTC"
+        message: "Reports of delayed email delivery. Investigating."
+      - status: Resolved
+        time: "2026-01-28 10:30 UTC"
+        message: "Email queue cleared. Delivery times back to normal."
+
+  - title: "CDN cache purge incident"
+    date: "2026-01-15"
+    severity: minor
+    resolved: true
+    description: "An accidental full cache purge caused increased origin load."
+
+# Scheduled maintenance
+maintenance:
+  - title: "Database migration to v15"
+    date: "2026-02-10 02:00–06:00 UTC"
+    description: "Upgrading PostgreSQL from v14 to v15. Brief read-only period expected."
+    affected: ["Database Cluster", "API"]
+    completed: false
+
+# Footer
+footer:
+  text: "© 2026 Acme Corp"
+  links:
+    - label: "Support"
+      url: "https://support.acme.com"
+    - label: "Twitter"
+      url: "https://twitter.com/acmecorp"
+    - label: "Documentation"
+      url: "https://docs.acme.com"
